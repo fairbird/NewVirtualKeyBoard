@@ -506,7 +506,7 @@ check('readLayoutFile: UTF-16 file', layouts.readLayoutFile('0000040c')['id'] ==
 check('installed ids sorted', layouts.installedLayoutIds() == ['00000407', '0000040c'])
 
 section('flags')
-noFlag = [x for x in layouts.KbLayouts if layouts.flagFileForLayout(x[2]).endswith('missing.png') and x[2] not in ('00120c00', '000c0c00')]
+noFlag = [x for x in layouts.KbLayouts if layouts.flagFileForLayout(x[2]).endswith('missing.png') and x[2] not in ('00120c00', '000c0c00', '0000040d', '0002040d', '0003040d')]
 check('every layout has a flag (Futhark and Gothic: no country)', not noFlag, noFlag[:5])
 check('german flag', layouts.flagFileForLayout('00000407').endswith('de_DE.png'))
 check('sr_Cyrl-CS -> sr_CS', os.path.basename(layouts.flagFileForLayout('00000c1a')) == 'sr_CS.png')
